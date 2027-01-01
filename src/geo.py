@@ -35,6 +35,8 @@ for h in H:
     elif h['s'] in B: h['b'],h['bn']=B.pop(h['s'])
     else: h['b']=''
 assert not B,B
+for h in H:
+    if h['s']=='arteswedding': h['src']='https://arteswedding.thewedd.com/';h['nt']='안내 페이지에는 식대 4만8천원, 대관료 460만원으로 나오지만 언제 가격인지 적혀 있지 않아 미공개로 두었어요. 지도 위치는 주소로 추정했어요.'
 P={}
 for l,v in lines.items():
     for s in v: P[s['name']]=(s['lat'],s['lng'])
