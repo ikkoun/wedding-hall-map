@@ -7,7 +7,6 @@ for L in open('/tmp/w/halls.txt'):
     for q in ['ml','mh','rl','rh','g','c','k']: o[q]=int(o[q]) if o[q] else None
     sw='강서구 양천구 영등포구 구로구 금천구 동작구 관악구'.split()
     if o['s']=='grand-conventioncenter': o['k']=2
-    if o['s'] in('wedding-square-gangbyeon','westin-venivis-sindorim','wedding-city-sindorim'): o['mart']=1
     H.append(o)
 g=json.load(open('/tmp/geo/gu.json'))['features']
 R=lambda c:[round(c[1],4),round(c[0],4)]
@@ -30,6 +29,12 @@ for L in open('/tmp/w/extra.txt'):
     a=L.rstrip('\n').split('|'); assert len(a)==8,L
     X[a[0]]=a[1:]
 for s in X: assert any(h['s']==s for h in H),s
+B={a[0]:a[1:] for a in (L.rstrip('\n').split('|') for L in open('/tmp/w/bld.txt'))}
+for h in H:
+    if h['t']=='T': h['b']='H'
+    elif h['s'] in B: h['b'],h['bn']=B.pop(h['s'])
+    else: h['b']=''
+assert not B,B
 P={}
 for l,v in lines.items():
     for s in v: P[s['name']]=(s['lat'],s['lng'])

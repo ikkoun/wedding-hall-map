@@ -1,0 +1,31 @@
+westin-venivis-sindorim|M|신도림 테크노마트 7층
+wedding-city-sindorim|M|신도림 테크노마트 8층
+wedding-square-gangbyeon|M|강변 테크노마트 3·4층
+deo-saint|M|신도림 디큐브시티 6층, 41층
+seoul-wedding-tower|M|가락몰 타워 18층 (가락시장)
+dinoche-convention|M|왕십리역 비트플렉스 (역사 쇼핑몰)
+jk-art-convention|J|SK리더스뷰 4층 (주상복합)
+gyusudang-munraejeom|J|SK리더스뷰 2층 (주상복합)
+botanik-park-wedding|J|보타닉푸르지오시티 지하 2층
+terrarium-seoul|J|서울온천 빌딩 7~8층
+grand-conventioncenter|W|웨딩 전용 건물
+venue-bian|W|웨딩 전용 건물
+wedding-geurubwideoseu-yeongdeungpo|W|웨딩 전용 빌딩
+weseuteon-venivis-yeongdeungpo|W|웨딩 전용 단독건물
+deonyu-weddingconvention|W|웨딩 단독 건물
+deobenyujiseoul|W|단독 건물 (옛 대형마트를 개조)
+rubel|O|이스트센트럴타워 35~36층
+el-convention|O|디지털로 300 오피스복합빌딩
+deoeseubi-weddingconvention|O|보라매 오피스빌딩
+opelriseu-weddingconvention|O|시청역 오피스빌딩
+luvis-wedding-junggujeom|O|한국경제신문사 건물
+luvis-convention-gangseojeom|O|금부빌딩 8층
+deo-convention-songpamunjeong|O|송파농협 신청사 11~13층
+luvis-convention-songpamunjeongjeom|O|H비즈니스파크 D동 지하 1층
+deobereu-g-wedding|O|코레일유통 사옥 2층
+wedding-yeoyulri|O|한국노총빌딩 5층
+fki-plaza|O|FKI타워 1층
+dmc-tower-wedding|O|중소기업DMC타워
+seouldaegyosuhoegwan|O|서울대학교 안
+apelgamo-gwanghwamun|O|더케이트윈 지하 2층
+plenty-convention|O|옴니버스파크
