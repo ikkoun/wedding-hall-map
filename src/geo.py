@@ -8,7 +8,6 @@ for L in open('/tmp/w/halls.txt'):
     sw='강서구 양천구 영등포구 구로구 금천구 동작구 관악구'.split()
     if o['s']=='grand-conventioncenter': o['k']=2
     if o['s'] in('wedding-square-gangbyeon','westin-venivis-sindorim','wedding-city-sindorim'): o['mart']=1
-    if o['s'] in('grand-conventioncenter','el-convention','deoeseubi-weddingconvention','opelriseu-weddingconvention','four-points-by-sheraton-seoul-guro','luvis-convention-gangseojeom','deonyu-weddingconvention'): o['gpt']=1
     H.append(o)
 g=json.load(open('/tmp/geo/gu.json'))['features']
 R=lambda c:[round(c[1],4),round(c[0],4)]

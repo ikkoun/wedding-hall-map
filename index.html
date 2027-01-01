@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서울 웨딩홀 지도</title>
-<meta name="claude:search" content="서울 웨딩홀을 지도에서 찾는 페이지. 하객 수(보증인원), 1인 식대, 성수기·비수기, 밝은 홀·어두운 홀, 호텔·하우스·야외, 단독홀로 거르면 지도 가격표와 목록이 함께 바뀐다. 예상 총액 비교, 지역 필터, 관심 목록, 홈페이지 링크, 메모 기능이 있다. 호갱노노 같은 부동산 지도 앱 방식의 예식장 검색, wedding venue finder map.">
+<meta name="claude:search" content="서울 웨딩홀을 지도에서 찾는 페이지. 하객 수(보증인원), 1인 식대, 성수기·비수기, 밝은 홀·어두운 홀, 호텔·하우스·야외, 단독홀로 거르면 지도 가격표와 목록이 함께 바뀐다. 예상 총액 비교, 지역 필터, 조건에 따라 바뀌는 추천 5곳, 관심 목록, 홈페이지 링크, 메모 기능이 있다. 호갱노노 같은 부동산 지도 앱 방식의 예식장 검색, wedding venue finder map.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -57,7 +57,7 @@ li span{display:block;font-size:14px;color:var(--sub)}li span.p{color:var(--ink)
 .m.s{background:var(--hot);color:var(--onhot);border-color:var(--onhot);z-index:9}
 .m.u,.key i.u{border-style:dashed;border-color:#8a7383}
 .m.f{border-color:var(--hot);border-width:2.5px}
-.m.dot{width:18px;height:18px;padding:0;border-radius:50%;transform:translate(-50%,-50%);font-size:0}.m.dot b{display:none}
+.m.dot{width:18px;height:18px;padding:0;border-radius:50%;transform:translate(-50%,-50%);font-size:0}.m.dot b{display:none}.m i{position:absolute;left:-9px;top:-10px;width:22px;height:22px;border-radius:50%;background:var(--hot);color:var(--onhot);border:2px solid var(--bg);font-style:normal;font-weight:700;font-size:13px;line-height:18px;text-align:center}.m.dot i{left:-2px;top:-3px}
 .m.g{transform:translate(-50%,-50%);border-radius:12px;background:var(--hot);color:var(--onhot);border-color:var(--bg);padding:4px 7px}.m.g b{font-size:14px}
 .stn{position:absolute;transform:translate(8px,-50%);white-space:nowrap;font-size:13px;color:var(--sub)}.stn::before{content:"";position:absolute;left:-12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;border:2px solid var(--sub);background:var(--bg)}
 .key{position:absolute;right:12px;top:12px;z-index:900;background:var(--bg);border-radius:10px;padding:8px 12px;font-size:13px;display:flex;gap:12px}
@@ -75,7 +75,7 @@ dialog header{display:flex;justify-content:space-between;align-items:center}dial
 .tabs{display:grid;grid-template-columns:1fr 1fr;padding:8px 16px 0;gap:6px}.tabs button{min-height:46px;border:0;border-bottom:3px solid var(--line);background:none;font-weight:600;color:var(--sub)}.tabs button[aria-selected=true]{color:var(--hot);border-color:var(--hot)}
 .hg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hg button{min-height:44px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px}.hg small{font-size:13px;color:var(--hot);font-weight:700}.hg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.hg button[aria-pressed=true] small{color:inherit}.hg button[data-hg]{width:100%;text-align:left;font-weight:700;background:var(--soft)}.hg button[data-hg][aria-pressed=true]{background:var(--ink)}
 .fl{grid-column:1/-1;display:flex;gap:6px;padding:0 16px 12px}.fl a,.links .hp{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;text-decoration:none;color:inherit;font-size:15px}.fl .hp,.links .hp{background:var(--hot);border-color:var(--hot);color:var(--onhot);font-weight:600}
-li span.mm{color:var(--ink);background:var(--soft);border-radius:6px;padding:5px 8px;margin-top:5px}td a{color:inherit}
+li span.why{color:var(--hot);margin-top:3px}li span.mm{color:var(--ink);background:var(--soft);border-radius:6px;padding:5px 8px;margin-top:5px}td a{color:inherit}
 .empty{padding:28px 16px;color:var(--sub)}
 @media(min-width:1100px){.app{grid-template-columns:330px minmax(0,1fr) 340px;grid-template-rows:100%}.side{display:contents}.left,.right{overflow-y:auto}.left{order:1}.mapw{order:2;border-inline:1px solid var(--line)}.right{order:3}}
 @media(max-width:679px){
@@ -91,7 +91,7 @@ table{font-size:14px}}
  <div class="top"><h1>서울 웨딩홀 지도</h1><button class="btn" id="favTop">관심 <span id="nf">0</span>곳</button></div>
  <div class="fw"><details class="filters" id="fold" open><summary>필터 조정하기</summary>
   <input type="search" id="q" aria-label="이름, 구, 역 검색" placeholder="이름, 구, 역 이름으로 검색">
-  <div class="chips"><button id="ours">상담 조건으로 보기</button><button id="reset">전체 보기</button></div>
+  <div class="chips"><button id="ours">기본 조건으로 보기</button><button id="reset">전체 보기</button></div>
   <div class="f"><div><b>예상 하객 수</b><output id="gOut"></output></div>
    <div class="rng" id="gR"><input type="range" id="guest" min="50" max="600" step="10" aria-label="예상 하객 수"></div>
    <p class="note">최소 보증인원이 이보다 적고, 수용 가능한 홀만 보여요.</p>
@@ -108,13 +108,13 @@ table{font-size:14px}}
    <p class="note">비수기 금액은 전국 평균 차이(식대 약 8%, 대관료 약 29% 낮음)를 적용한 추정치예요.</p></div>
   <div class="f"><div><b>홀 분위기</b></div><div class="chips" id="mood"><button data-v="밝음">밝은 홀</button><button data-v="어두움">어두운 홀</button></div></div>
   <div class="f"><div><b>홀 종류</b></div><div class="chips" id="type"><button data-v="T">호텔</button><button data-v="C">일반·컨벤션</button><button data-v="H">하우스</button><button data-v="G">야외·가든</button></div>
-   <div class="chips" id="etc"><button data-v="solo">단독홀(홀 1개)</button><button data-v="walk">역 500m 이내</button><button data-v="buf">뷔페</button><button data-v="crs">코스</button><button data-v="gpt">GPT 상담 추천</button></div><label class="ck"><input type="checkbox" id="nomart">마트·테크노마트 안 홀 제외</label></div>
+   <div class="chips" id="etc"><button data-v="solo">단독홀(홀 1개)</button><button data-v="walk">역 500m 이내</button><button data-v="buf">뷔페</button><button data-v="crs">코스</button><button data-v="rec">추천 5곳만</button></div><label class="ck"><input type="checkbox" id="nomart">마트·테크노마트 안 홀 제외</label></div>
  </details></div>
 </div><div class="right">
  <div class="tabs" role="tablist"><button role="tab" id="tAll">검색 결과 <span id="nAll"></span></button><button role="tab" id="tFav">관심 목록 <span id="nFav"></span></button></div>
- <div class="bar"><b id="cnt" aria-live="polite"></b><button class="btn" id="cmpBtn" hidden>비교표</button><select id="sort" aria-label="정렬"><option value="tot">예상 총액 낮은순</option><option value="meal">식대 낮은순</option><option value="km">기준역 가까운순</option><option value="g">보증인원 적은순</option><option value="n">이름순</option></select></div>
+ <div class="bar"><b id="cnt" aria-live="polite"></b><button class="btn" id="cmpBtn" hidden>비교표</button><select id="sort" aria-label="정렬"><option value="rec">추천순 (균형)</option><option value="recP">추천순 (가격 우선)</option><option value="recD">추천순 (거리 우선)</option><option value="tot">예상 총액 낮은순</option><option value="meal">식대 낮은순</option><option value="km">기준역 가까운순</option><option value="g">보증인원 적은순</option><option value="n">이름순</option></select></div>
  <ul id="list"></ul>
- <div class="src">식대, 대관료, 보증인원은 <a href="https://www.weddingnote.co.kr/halls/seoul">웨딩노트</a>가 정리한 한국소비자원 참가격 공개 가격이고 2027년 1월 1일에 확인했어요. 시즌 차이는 <a href="http://www.babytimes.co.kr/news/articleView.html?idxno=73758">소비자원 2026년 8월 발표</a>의 전국 중간값 기준이에요. 꽃장식, 음주류, 스드메는 빠져 있고 실제 견적은 날짜와 시간대에 따라 달라요. 지역은 중심역에서 가까운 홀을 묶은 것이라 한 홀이 두 지역에 들어갈 수 있어요. 지도는 구 경계, 한강, 지하철 노선만 그린 약도예요.</div>
+ <div class="src">식대, 대관료, 보증인원은 <a href="https://www.weddingnote.co.kr/halls/seoul">웨딩노트</a>가 정리한 한국소비자원 참가격 공개 가격이고 2027년 1월 1일에 확인했어요. 시즌 차이는 <a href="http://www.babytimes.co.kr/news/articleView.html?idxno=73758">소비자원 2026년 8월 발표</a>의 전국 중간값 기준이에요. 꽃장식, 음주류, 스드메는 빠져 있고 추천은 지금 고른 조건에 맞고 가격이 공개된 홀끼리 예상 총액, 기준역 거리, 가까운 역 거리, 보증인원 여유, 단독홀 여부를 점수로 비교한 결과예요. 실제 견적은 날짜와 시간대에 따라 달라요. 지역은 중심역에서 가까운 홀을 묶은 것이라 한 홀이 두 지역에 들어갈 수 있어요. 지도는 구 경계, 한강, 지하철 노선만 그린 약도예요.</div>
 </div></div>
 <div class="mapw"><div id="map"></div><div class="key"><span><i></i>밝은 홀</span><span><i class="k"></i>어두운 홀</span><span><i class="u"></i>미확인</span></div><section class="d" id="d" hidden aria-label="웨딩홀 상세"></section></div>
 </div>
@@ -186,7 +186,7 @@ const H=[
 {"n":"서울신라호텔","gu":"중구","ad":"동호로 249","ml":180000,"mh":270000,"rl":220,"rh":1100,"g":50,"c":700,"t":"T","m":"밝음","k":2,"f":"","st":"동대입구역","d":"2026-05-28","s":"seoul-shilla-hotel","y":37.55595,"x":127.00518,"a":[9,10],"w":350,"ws":"동대입구역"},
 {"n":"롯데호텔 서울","gu":"중구","ad":"을지로 30","ml":150000,"mh":300000,"rl":0,"rh":6600,"g":200,"c":550,"t":"T","m":"밝음","k":4,"f":"","st":"을지로입구역","d":"2026-05-08","s":"lotte-hotel-seoul","y":37.56538,"x":126.98101,"a":[8,9],"w":160,"ws":"을지로입구역"},
 {"n":"웨스틴조선 서울","gu":"중구","ad":"소공로 106","ml":160000,"mh":210000,"rl":500,"rh":500,"g":100,"c":450,"t":"T","m":"어두움","k":2,"f":"","st":"시청역","d":"2026-09-23","s":"westin-josun-seoul","y":37.56447,"x":126.98002,"a":[8,9],"w":290,"ws":"을지로입구역"},
-{"n":"오펠리스 웨딩컨벤션","gu":"중구","ad":"세종대로9길 41","ml":65000,"mh":85000,"rl":400,"rh":1100,"g":200,"c":500,"t":"C","m":"밝음","k":1,"f":"뷔페","st":"시청역","d":"2026-09-07","s":"opelriseu-weddingconvention","y":37.5612,"x":126.9729,"gpt":1,"a":[7,8,11],"w":350,"ws":"시청역","u":"http://www.ofelis.com","t2":"02-2130-2300","p":450,"pf":3},
+{"n":"오펠리스 웨딩컨벤션","gu":"중구","ad":"세종대로9길 41","ml":65000,"mh":85000,"rl":400,"rh":1100,"g":200,"c":500,"t":"C","m":"밝음","k":1,"f":"뷔페","st":"시청역","d":"2026-09-07","s":"opelriseu-weddingconvention","y":37.5612,"x":126.9729,"a":[7,8,11],"w":350,"ws":"시청역","u":"http://www.ofelis.com","t2":"02-2130-2300","p":450,"pf":3},
 {"n":"루이비스웨딩홀 중구점","gu":"중구","ad":"청파로 463","ml":51000,"mh":81000,"rl":230,"rh":820,"g":200,"c":800,"t":"C","m":"밝음","k":1,"f":"뷔페","st":"충정로역","d":"2026-09-07","s":"luvis-wedding-junggujeom","y":37.56059,"x":126.96734,"a":[7,8,11],"w":390,"ws":"충정로역","u":"http://www.lvdj.co.kr","t2":"02-312-6800","pf":2,"e":8},
 {"n":"라루체웨딩홀","gu":"중구","ad":"퇴계로18길 46","ml":null,"mh":null,"rl":null,"rh":null,"g":150,"c":1500,"t":"C","m":"","k":3,"f":"","st":"명동역","d":"","s":"la-luce","y":37.55912,"x":126.98445,"a":[7,8,9,10],"w":270,"ws":"명동역"},
 {"n":"라비두스","gu":"중구","ad":"필동로5길 7","ml":null,"mh":null,"rl":null,"rh":null,"g":100,"c":400,"t":"H","m":"밝음","k":2,"f":"","st":"충무로역","d":"","s":"rabiduseu","y":37.55669,"x":126.99628,"a":[9,10],"w":540,"ws":"충무로역"},
@@ -196,15 +196,15 @@ const H=[
 {"n":"삼청각","gu":"성북구","ad":"대사관로 3","ml":180000,"mh":180000,"rl":1500,"rh":2000,"g":50,"c":400,"t":"G","m":"밝음","k":1,"f":"","st":"한성대입구역","d":"2026-05-31","s":"samcheonggak","y":37.59735,"x":126.98418,"a":[13],"w":2180,"ws":"한성대입구역"},
 {"n":"테라리움 서울","gu":"노원구","ad":"노원로 247","ml":null,"mh":null,"rl":null,"rh":null,"g":250,"c":1000,"t":"C","m":"어두움","k":1,"f":"","st":"하계역","d":"","s":"terrarium-seoul","y":37.63947,"x":127.0734,"a":[13],"w":590,"ws":"하계역"},
 {"n":"더빅토리아웨딩파티","gu":"강북구","ad":"도봉로 16","ml":null,"mh":null,"rl":null,"rh":null,"g":200,"c":650,"t":"C","m":"밝음","k":2,"f":"뷔페","st":"미아사거리역","d":"","s":"deo-biktoria-wedding-party","y":37.61089,"x":127.03094,"a":[13],"w":280,"ws":"미아사거리역"},
-{"n":"더에스비웨딩컨벤션","gu":"동작구","ad":"보라매로5길 15","ml":68000,"mh":68000,"rl":700,"rh":700,"g":200,"c":700,"t":"C","m":"어두움","k":1,"f":"뷔페","st":"보라매병원역","d":"2026-09-18","s":"deoeseubi-weddingconvention","y":37.49219,"x":126.92426,"gpt":1,"a":[3,4],"w":110,"ws":"보라매병원역","u":"http://www.thesbconvention.com","t2":"02-6954-0001","p":800,"pf":3,"i":90},
+{"n":"더에스비웨딩컨벤션","gu":"동작구","ad":"보라매로5길 15","ml":68000,"mh":68000,"rl":700,"rh":700,"g":200,"c":700,"t":"C","m":"어두움","k":1,"f":"뷔페","st":"보라매병원역","d":"2026-09-18","s":"deoeseubi-weddingconvention","y":37.49219,"x":126.92426,"a":[3,4],"w":110,"ws":"보라매병원역","u":"http://www.thesbconvention.com","t2":"02-6954-0001","p":800,"pf":3,"i":90},
 {"n":"이라운지 서울대점","gu":"관악구","ad":"관악로 1","ml":52000,"mh":68000,"rl":121,"rh":473,"g":200,"c":600,"t":"C","m":"밝음","k":1,"f":"뷔페","st":"낙성대역","d":"2026-12-18","s":"i-lounge-seouldaejeom","y":37.44882,"x":126.95106,"w":2310,"ws":"관악산역","a":[5]},
-{"n":"그랜드컨벤션센터","gu":"영등포구","ad":"양평로 58","ml":69000,"mh":85000,"rl":680,"rh":870,"g":200,"c":1200,"t":"C","m":"","k":2,"f":"","st":"당산역","d":"2026-09-12","s":"grand-conventioncenter","y":37.53507,"x":126.90065,"gpt":1,"a":[1],"w":270,"ws":"당산역","u":"https://www.grandconvention.co.kr/","t2":"02-3667-9000","p":600,"pf":2,"i":90,"v":27,"e":6},
-{"n":"엘컨벤션","gu":"구로구","ad":"디지털로 300","ml":66000,"mh":77000,"rl":660,"rh":660,"g":200,"c":600,"t":"C","m":"밝음","k":1,"f":"뷔페/코스","st":"구로디지털단지역","d":"2026-09-17","s":"el-convention","y":37.48435,"x":126.89666,"gpt":1,"a":[3],"w":430,"ws":"구로디지털단지역","u":"https://lconvention.co.kr/","t2":"02-6344-3300","p":800,"pf":6,"i":180,"v":30},
+{"n":"그랜드컨벤션센터","gu":"영등포구","ad":"양평로 58","ml":69000,"mh":85000,"rl":680,"rh":870,"g":200,"c":1200,"t":"C","m":"","k":2,"f":"","st":"당산역","d":"2026-09-12","s":"grand-conventioncenter","y":37.53507,"x":126.90065,"a":[1],"w":270,"ws":"당산역","u":"https://www.grandconvention.co.kr/","t2":"02-3667-9000","p":600,"pf":2,"i":90,"v":27,"e":6},
+{"n":"엘컨벤션","gu":"구로구","ad":"디지털로 300","ml":66000,"mh":77000,"rl":660,"rh":660,"g":200,"c":600,"t":"C","m":"밝음","k":1,"f":"뷔페/코스","st":"구로디지털단지역","d":"2026-09-17","s":"el-convention","y":37.48435,"x":126.89666,"a":[3],"w":430,"ws":"구로디지털단지역","u":"https://lconvention.co.kr/","t2":"02-6344-3300","p":800,"pf":6,"i":180,"v":30},
 {"n":"그레이스파티","gu":"관악구","ad":"남부순환로 1440","ml":58000,"mh":80000,"rl":800,"rh":800,"g":300,"c":600,"t":"C","m":"밝음","k":1,"f":"뷔페","st":"신림역","d":"2026-11-13","s":"grace-party","y":37.48076,"x":126.91073,"a":[3,4],"w":770,"ws":"신대방역"},
-{"n":"포포인츠 쉐라톤 구로","gu":"구로구","ad":"디지털로32길 72","ml":79000,"mh":120000,"rl":77,"rh":1500,"g":60,"c":250,"t":"T","m":"어두움","k":1,"f":"","st":"구로디지털단지역","d":"2026-09-08","s":"four-points-by-sheraton-seoul-guro","y":37.48317,"x":126.89888,"gpt":1,"a":[3],"w":320,"ws":"구로디지털단지역","u":"https://www.marriott.com/ko/hotels/selfu-four-points-seoul-guro/events/","t2":"02-6905-9700"},
+{"n":"포포인츠 쉐라톤 구로","gu":"구로구","ad":"디지털로32길 72","ml":79000,"mh":120000,"rl":77,"rh":1500,"g":60,"c":250,"t":"T","m":"어두움","k":1,"f":"","st":"구로디지털단지역","d":"2026-09-08","s":"four-points-by-sheraton-seoul-guro","y":37.48317,"x":126.89888,"a":[3],"w":320,"ws":"구로디지털단지역","u":"https://www.marriott.com/ko/hotels/selfu-four-points-seoul-guro/events/","t2":"02-6905-9700"},
 {"n":"베뉴비안","gu":"영등포구","ad":"신길로 89","ml":null,"mh":null,"rl":null,"rh":null,"g":80,"c":750,"t":"C","m":"","k":2,"f":"뷔페","st":"신풍역","d":"","s":"venue-bian","y":37.50071,"x":126.90879,"a":[3],"w":120,"ws":"신풍역","u":"http://www.venuevian.com/","t2":"02-842-7200","p":300,"pf":1.5},
-{"n":"루이비스컨벤션 강서점","gu":"강서구","ad":"양천로 476","ml":63000,"mh":89000,"rl":270,"rh":870,"g":200,"c":700,"t":"C","m":"밝음","k":1,"f":"뷔페","st":"가양역","d":"2026-09-09","s":"luvis-convention-gangseojeom","y":37.56168,"x":126.85313,"gpt":1,"a":[6],"w":120,"ws":"가양역","u":"http://lvgs.co.kr/main.php","t2":"0502-5552-5706","p":600,"v":26,"e":7},
-{"n":"더뉴컨벤션","gu":"강서구","ad":"공항대로36길 57","ml":null,"mh":null,"rl":null,"rh":null,"g":200,"c":600,"t":"C","m":"어두움","k":2,"f":"뷔페","st":"발산역","d":"","s":"deonyu-weddingconvention","y":37.55629,"x":126.83688,"gpt":1,"a":[6],"w":270,"ws":"발산역"},
+{"n":"루이비스컨벤션 강서점","gu":"강서구","ad":"양천로 476","ml":63000,"mh":89000,"rl":270,"rh":870,"g":200,"c":700,"t":"C","m":"밝음","k":1,"f":"뷔페","st":"가양역","d":"2026-09-09","s":"luvis-convention-gangseojeom","y":37.56168,"x":126.85313,"a":[6],"w":120,"ws":"가양역","u":"http://lvgs.co.kr/main.php","t2":"0502-5552-5706","p":600,"v":26,"e":7},
+{"n":"더뉴컨벤션","gu":"강서구","ad":"공항대로36길 57","ml":null,"mh":null,"rl":null,"rh":null,"g":200,"c":600,"t":"C","m":"어두움","k":2,"f":"뷔페","st":"발산역","d":"","s":"deonyu-weddingconvention","y":37.55629,"x":126.83688,"a":[6],"w":270,"ws":"발산역"},
 {"n":"위더스 영등포","gu":"영등포구","ad":"영중로 55","ml":null,"mh":null,"rl":null,"rh":null,"g":250,"c":2100,"t":"C","m":"어두움","k":1,"f":"","st":"영등포시장역","d":"","s":"wedding-geurubwideoseu-yeongdeungpo","y":37.52138,"x":126.90459,"a":[1],"w":150,"ws":"영등포시장역"},
 {"n":"빌라드지디 수서","gu":"강남구","ad":"밤고개로21길 79","ml":75000,"mh":87000,"rl":400,"rh":800,"g":300,"c":500,"t":"H","m":"밝음","k":1,"f":"뷔페","st":"수서역","d":"2026-05-29","s":"villa-de-jidi-suseo","y":37.47416,"x":127.11509,"a":[19],"w":1100,"ws":"장지역","u":"http://suseovilladegd.com","t2":"02-543-2555","p":180},
 {"n":"규수당 문래점","gu":"영등포구","ad":"문래로 164","ml":null,"mh":null,"rl":null,"rh":null,"g":200,"c":1000,"t":"C","m":"밝음","k":1,"f":"뷔페","st":"문래역","d":"","s":"gyusudang-munraejeom","y":37.51778,"x":126.90008,"a":[1,2],"w":470,"ws":"문래역"},
@@ -251,9 +251,10 @@ const STN=[["신도림",37.509,126.8911],["구일",37.4968,126.8708],["녹천",3
 const HUBS=[["서남권",[["여의도",37.5218,126.924,0],["영등포·당산",37.5242,126.895,1],["신도림·문래",37.509,126.8911,2],["구로디지털·대림",37.4853,126.9014,3],["신림·보라매",37.4849,126.9296,4],["사당·이수",37.477,126.9817,5],["마곡·발산",37.5586,126.8377,6]]],["도심·강북",[["서울역·시청",37.5532,126.9698,7],["광화문·종로",37.5715,126.9772,8],["명동·충무로",37.5612,126.9941,9],["용산·한남",37.5345,126.9943,10],["공덕·홍대",37.5425,126.952,11],["상암·DMC",37.577,126.8986,12],["성북·노원",37.6133,127.0301,13]]],["강남권",[["강남역·역삼",37.4968,127.0281,14],["신사·논현",37.5163,127.0201,15],["삼성·청담",37.5088,127.0632,16],["고속터미널·반포",37.506,127.0044,17],["양재·교대",37.4838,127.0347,18],["수서·문정",37.4859,127.1225,19],["잠실·송파",37.5147,127.1043,20]]],["동부",[["건대·강변",37.5408,127.071,21],["왕십리·성수",37.5618,127.0371,22],["천호·광나루",37.5381,127.1233,23],["회기·청량리",37.5895,127.0576,24]]]];
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const TY={T:'호텔',C:'일반·컨벤션',H:'하우스',G:'야외·가든'},OFF={meal:55/60,rent:250/350};
-const DEF={q:'',guest:250,anyG:false,m0:4,m1:10,np:true,nomart:true,season:'peak',hub:[0,1,2,3,4,5,6,7,19],bud:6000,base:'대림',mood:[],type:[],etc:[],sort:'tot'},ALL={...DEF,anyG:true,m1:30,nomart:false,hub:[]};
+const DEF={q:'',guest:250,anyG:false,m0:4,m1:10,np:true,nomart:true,season:'peak',hub:[0,1,2,3,4,5,6,7,19],bud:6000,base:'대림',mood:[],type:[],etc:[],sort:'rec',rw:'rec'},ALL={...DEF,anyG:true,m1:30,nomart:false,hub:[]};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let F={...DEF,...load('wh-filter3',{})},fav=load('wh-fav',[]),memo=load('wh-memo',{}),sel=null,shown=[],view='all';
+const old=load('wh-filter3',null);if(old){old.etc=(old.etc??[]).filter(x=>x!=='gpt');old.sort='rec'}
+let F={...DEF,...load('wh-filter4',old??{})},fav=load('wh-fav',[]),memo=load('wh-memo',{}),sel=null,shown=[],view='all';
 const won=v=>(Math.round(v/1000)/10)+'만',rg=(a,b,f)=>f(a)===f(b)?f(a):f(a)+'~'+f(b),man=v=>Math.round(v).toLocaleString()+'만';
 const price=(h,s=F.season)=>{if(h.ml==null)return null;const a=s==='off'?OFF.meal:1,b=s==='off'?OFF.rent:1,g=Math.max(F.guest,h.g);
  const o={ml:h.ml*a,mh:h.mh*a,rl:h.rl*b,rh:h.rh*b,g};o.lo=o.ml*g/1e4+o.rl;o.hi=o.mh*g/1e4+o.rh;return o};
@@ -267,7 +268,7 @@ const match=(h,noHub)=>{const p=price(h),q=F.q.trim().toLowerCase();
  if(F.nomart&&h.mart)return false;if(!noHub&&F.hub.length&&!h.a.some(a=>F.hub.includes(a)))return false;
  if(F.bud<6000&&p&&p.lo>F.bud)return false;if(F.etc.includes('walk')&&h.w>500)return false;
  const fd=F.etc.filter(x=>x==='buf'||x==='crs');if(fd.length&&!fd.some(x=>h.f.includes(x==='buf'?'뷔페':'코스')))return false;
- return(!F.etc.includes('gpt')||h.gpt)&&(!F.mood.length||F.mood.includes(h.m))&&(!F.type.length||F.type.includes(h.t))&&(!F.etc.includes('solo')||h.k===1)};
+ return(!F.mood.length||F.mood.includes(h.m))&&(!F.type.length||F.type.includes(h.t))&&(!F.etc.includes('solo')||h.k===1)};
 
 const map=L.map('map',{zoomSnap:.25,minZoom:10,maxZoom:16,attributionControl:false,zoomControl:false,maxBounds:[[37.3,126.6],[37.8,127.35]]});
 L.control.zoom({position:'topleft'}).addTo(map);
@@ -277,6 +278,18 @@ for(const[c,segs]of LINES)L.polyline(segs,{className:'ln',color:c,interactive:fa
 const SEOUL=[[37.44,126.81],[37.65,127.15]];
 const marks=L.layerGroup().addTo(map);
 const put=(ll,cls,html,label,fn,z=0)=>{const m=L.marker(ll,{icon:L.divIcon({className:'',html:`<div class="${cls}">${html}</div>`,iconSize:[0,0]}),interactive:!!fn,keyboard:!!fn,alt:label,title:fn?label:'',zIndexOffset:z}).addTo(marks);if(fn)m.on('click',fn)};
+// 추천: 지금 조건에 맞고 가격이 공개된 홀에 점수를 매겨 위에서 5곳을 고른다
+const WT={rec:{price:.4,base:.25,walk:.15,slack:.1,solo:.1},recP:{price:.65,base:.1,walk:.1,slack:.1,solo:.05},recD:{price:.2,base:.5,walk:.2,slack:.05,solo:.05}};
+let rec=new Map(),score=new Map();
+function rate(hit){
+ rec=new Map();score=new Map();const a=hit.filter(h=>h.ml!=null).map(h=>{const p=price(h);return{h,mid:(p.lo+p.hi)/2}}).sort((x,y)=>x.mid-y.mid);if(!a.length)return;
+ const med=a[a.length>>1].mid,w=WT[F.rw],cl=v=>Math.max(0,Math.min(1,v));
+ for(const o of a){const{h,mid}=o,d=km(h),room=F.guest-h.g,s={price:a.length>1?a.filter(x=>x.mid>mid).length/(a.length-1):1,base:cl(1-d/15),walk:cl(1-h.w/1000),slack:cl(room/50),solo:h.k===1?1:0};
+  o.pt=Object.keys(w).reduce((t,k)=>t+w[k]*s[k],0);score.set(h.s,o.pt);
+  const cut=Math.round((med-mid)/10)*10;
+  o.why=[['price',cut>=50,`예상 총액이 중간값보다 ${cut.toLocaleString()}만원 낮음`],['base',d<=5,`${F.base}역에서 ${d.toFixed(1)}km`],['walk',h.w<=500,`${h.ws} ${h.w}m`],['slack',!F.anyG&&room>=50,`보증인원 ${room}명 여유`],['solo',h.k===1,'단독홀']].filter(x=>x[1]).sort((x,y)=>w[y[0]]*s[y[0]]-w[x[0]]*s[x[0]]).slice(0,3).map(x=>x[2])}
+ a.sort((x,y)=>y.pt-x.pt||x.mid-y.mid).slice(0,5).forEach((o,i)=>rec.set(o.h.s,{n:i+1,why:o.why}));
+}
 function draw(){
  marks.clearLayers();const z=map.getZoom();
  river.setStyle({weight:850/(40075016*Math.cos(37.53*Math.PI/180)/2**(z+8))});
@@ -285,22 +298,22 @@ function draw(){
    put([y,x],'m g',`<b>${gu.length>3?gu.slice(0,-1):gu} ${a.length}</b>${ps.length?won(Math.min(...ps.map(p=>p.ml)))+'~':'미공개'}`,`${gu} ${a.length}곳 확대`,()=>map.flyToBounds(L.latLngBounds(a.map(h=>[h.y,h.x])).pad(.25),{maxZoom:14.5,duration:.5}))}
   return}
  const view=map.getBounds().pad(.1),box=[];
- const order=[...shown].sort((a,b)=>(b.s===sel)-(a.s===sel)||fav.includes(b.s)-fav.includes(a.s)||(b.gpt||0)-(a.gpt||0)||(b.ml!=null)-(a.ml!=null));
+ const order=[...shown].sort((a,b)=>(b.s===sel)-(a.s===sel)||fav.includes(b.s)-fav.includes(a.s)||rec.has(b.s)-rec.has(a.s)||(b.ml!=null)-(a.ml!=null));
  for(const h of order){if(!view.contains([h.y,h.x]))continue;
   const p=price(h),c=map.latLngToContainerPoint([h.y,h.x]),r=[c.x-36,c.y-42,c.x+36,c.y],hit=box.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]),on=h.s===sel;
   const dot=hit&&!on;if(!dot)box.push(r);
-  put([h.y,h.x],'m'+(h.m==='어두움'?' k':h.m?'':' u')+(fav.includes(h.s)?' f':'')+(on?' s':'')+(dot?' dot':''),`<b>${p?won(p.ml)+'~':'미공개'}</b>보증 ${h.g}`,h.n,()=>pick(h.s),on?1e4:dot?0:100)}
+  put([h.y,h.x],'m'+(h.m==='어두움'?' k':h.m?'':' u')+(fav.includes(h.s)?' f':'')+(on?' s':'')+(dot?' dot':''),`<b>${p?won(p.ml)+'~':'미공개'}</b>보증 ${h.g}${rec.has(h.s)?`<i>${rec.get(h.s).n}</i>`:''}`,h.n,()=>pick(h.s),on?1e4:dot?0:100)}
  if(z>=13.5)for(const[n,y,x]of STN)if(view.contains([y,x]))put([y,x],'stn',esc(n),n,null,-1e4);
 }
 function list(){
- const key={tot:h=>price(h)?.lo??1e9,meal:h=>price(h)?.ml??1e9,g:h=>h.g,km:h=>km(h)}[F.sort];
- const hit=H.filter(h=>match(h));shown=(view==='fav'?H.filter(h=>fav.includes(h.s)):hit).sort((a,b)=>(key?key(a)-key(b):0)||a.n.localeCompare(b.n,'ko'));
+ const rk=h=>-(score.get(h.s)??-1);const key={rec:rk,recP:rk,recD:rk,tot:h=>price(h)?.lo??1e9,meal:h=>price(h)?.ml??1e9,g:h=>h.g,km:h=>km(h)}[F.sort];
+ const hit=H.filter(h=>match(h));rate(hit);const res=F.etc.includes('rec')?hit.filter(h=>rec.has(h.s)):hit;shown=(view==='fav'?H.filter(h=>fav.includes(h.s)):res).sort((a,b)=>(key?key(a)-key(b):0)||a.n.localeCompare(b.n,'ko'));
  $('cnt').textContent=view==='fav'?`관심 ${shown.length}곳`:`웨딩홀 ${shown.length}곳`;
- $('nAll').textContent=hit.length;$('nFav').textContent=fav.length;$('cmpBtn').hidden=view!=='fav'||!fav.length;
+ $('nAll').textContent=res.length;$('nFav').textContent=fav.length;$('cmpBtn').hidden=view!=='fav'||!fav.length;
  $('tAll').setAttribute('aria-selected',view==='all');$('tFav').setAttribute('aria-selected',view==='fav');
  const pool=H.filter(h=>match(h,true));
  $('hubs').innerHTML=HUBS.map(([g,hs])=>{const all=hs.every(x=>F.hub.includes(x[3]));return`<div class="hg"><button data-hg="${g}" aria-pressed="${all}">${g} 전체</button>${hs.map(x=>`<button data-h="${x[3]}" aria-pressed="${F.hub.includes(x[3])}">${x[0]} <small>${pool.filter(h=>h.a.includes(x[3])).length}</small></button>`).join('')}</div>`}).join('');
- $('list').innerHTML=shown.map(h=>{const p=price(h);return`<li class="${h.s===sel?'on':''}" data-li="${h.s}"><button class="go" data-go="${h.s}"><strong>${esc(h.n)}${h.gpt?' <i>상담 추천</i>':''}</strong><span>${h.gu} ${h.st}, ${TY[h.t]}${h.m?', '+(h.m==='밝음'?'밝은 홀':'어두운 홀'):''}</span>${p?`<span class="p">식대 <em>${rg(p.ml,p.mh,won)}원</em>, 보증 ${h.g}명부터</span><span>${p.g}명 예상 총액 ${rg(p.lo,p.hi,man)}원</span>`:`<span class="p">가격 미공개, 보증 ${h.g}명부터</span>`}<span>${h.ws} ${h.w}m, ${F.base}역 ${km(h).toFixed(1)}km</span>${view==='fav'&&memo[h.s]?`<span class="mm">${esc(memo[h.s])}</span>`:''}</button>${heart(h)}${view==='fav'?`<div class="fl">${site(h)}<a href="https://map.kakao.com/link/map/${encodeURIComponent(h.n)},${h.y},${h.x}" target="_blank" rel="noopener">카카오맵</a></div>`:''}</li>`}).join('')||(view==='fav'?'<li class="empty">아직 관심 홀이 없어요. 목록에서 하트를 누르면 여기에 모여요.</li>':'')||'<li class="empty">조건에 맞는 홀이 없어요. 하객 수나 식대 범위를 넓혀 보세요.</li>';
+ $('list').innerHTML=shown.map(h=>{const p=price(h);return`<li class="${h.s===sel?'on':''}" data-li="${h.s}"><button class="go" data-go="${h.s}"><strong>${esc(h.n)}${rec.has(h.s)?` <i>추천 ${rec.get(h.s).n}위</i>`:''}</strong><span>${h.gu} ${h.st}, ${TY[h.t]}${h.m?', '+(h.m==='밝음'?'밝은 홀':'어두운 홀'):''}</span>${p?`<span class="p">식대 <em>${rg(p.ml,p.mh,won)}원</em>, 보증 ${h.g}명부터</span><span>${p.g}명 예상 총액 ${rg(p.lo,p.hi,man)}원</span>`:`<span class="p">가격 미공개, 보증 ${h.g}명부터</span>`}<span>${h.ws} ${h.w}m, ${F.base}역 ${km(h).toFixed(1)}km</span>${rec.get(h.s)?.why.length?`<span class="why">추천 이유: ${rec.get(h.s).why.join(', ')}</span>`:''}${view==='fav'&&memo[h.s]?`<span class="mm">${esc(memo[h.s])}</span>`:''}</button>${heart(h)}${view==='fav'?`<div class="fl">${site(h)}<a href="https://map.kakao.com/link/map/${encodeURIComponent(h.n)},${h.y},${h.x}" target="_blank" rel="noopener">카카오맵</a></div>`:''}</li>`}).join('')||(view==='fav'?'<li class="empty">아직 관심 홀이 없어요. 목록에서 하트를 누르면 여기에 모여요.</li>':'')||'<li class="empty">조건에 맞는 홀이 없어요. 하객 수나 식대 범위를 넓혀 보세요.</li>';
 }
 function detail(){
  const h=H.find(h=>h.s===sel),d=$('d');d.hidden=!h;if(!h)return;
@@ -324,10 +337,10 @@ function ui(){
  for(const g of['season','mood','type','etc'])for(const b of $(g).querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',g==='season'?F.season===b.dataset.v:F[g].includes(b.dataset.v));
  $('nf').textContent=fav.length}
 function show(v){view=v;sel=null;go();if(v==='fav'&&shown.length||v==='all')fit();if(matchMedia('(max-width:679px)').matches)$('tFav').scrollIntoView({block:'start'})}
-function go(){ui();list();detail();draw();save('wh-filter3',F)}
-$('q').oninput=e=>{F.q=e.target.value;go()};$('sort').onchange=e=>{F.sort=e.target.value;go()};
+function go(){ui();list();detail();draw();save('wh-filter4',F)}
+$('q').oninput=e=>{F.q=e.target.value;go()};$('sort').onchange=e=>{F.sort=e.target.value;if(WT[F.sort])F.rw=F.sort;go()};
 $('base').innerHTML=['대림','사당','서울','강남','영등포','신도림','구로디지털단지','당산','여의도','용산','홍대입구','고속터미널','양재','수서','잠실','건대입구','왕십리','종로3가'].filter(s=>STM[s]).map(s=>`<option value="${s}">${s}역</option>`).join('');
-$('base').onchange=e=>{F.base=e.target.value;F.sort='km';go()};$('bud').oninput=e=>{F.bud=+e.target.value;go()};
+$('base').onchange=e=>{F.base=e.target.value;go()};$('bud').oninput=e=>{F.bud=+e.target.value;go()};
 $('tAll').onclick=()=>show('all');$('tFav').onclick=()=>show('fav');$('favTop').onclick=()=>show('fav');
 $('nohub').onclick=()=>{F.hub=[];view='all';go();fit()};
 $('hubs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ids=b.dataset.hg?HUBS.find(x=>x[0]===b.dataset.hg)[1].map(x=>x[3]):[+b.dataset.h],on=ids.every(i=>F.hub.includes(i));
@@ -338,8 +351,8 @@ $('m1').oninput=e=>{F.m1=Math.max(+e.target.value,F.m0+1);e.target.value=F.m1;go
 $('anyG').onchange=e=>{F.anyG=e.target.checked;go()};$('nomart').onchange=e=>{F.nomart=e.target.checked;go()};$('np').onchange=e=>{F.np=e.target.checked;go()};
 $('season').onclick=e=>{const b=e.target.closest('[data-v]');if(b){F.season=b.dataset.v;go()}};
 for(const g of['mood','type','etc'])$(g).onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v){F[g]=F[g].includes(v)?F[g].filter(x=>x!==v):[...F[g],v];go()}};
-const fit=()=>{const w=view==='all'&&F.hub.length>6?shown.filter(h=>h.a.some(a=>a<7)):[],a=w.length?w:shown;map.fitBounds(a.length?L.latLngBounds(a.map(h=>[h.y,h.x])).pad(.06):SEOUL,{maxZoom:14})};
-$('reset').onclick=()=>{F={...ALL};sel=null;view='all';go();map.fitBounds(SEOUL)};$('ours').onclick=()=>{F={...DEF};sel=null;view='all';go();fit()};
+const fit=()=>{const w=view==='all'&&F.hub.length>6?shown.filter(h=>h.a.some(a=>a<7)):[],a=w.length?w:shown;map.fitBounds(a.length?L.latLngBounds(a.map(h=>[h.y,h.x])).pad(.06):SEOUL,{maxZoom:14,animate:false})};
+$('reset').onclick=()=>{F={...ALL};sel=null;view='all';go();map.fitBounds(SEOUL,{animate:false})};$('ours').onclick=()=>{F={...DEF};sel=null;view='all';go();fit()};
 document.addEventListener('click',e=>{const f=e.target.closest('[data-fav]'),g=e.target.closest('[data-go]');
  if(f){const s=f.dataset.fav;fav=fav.includes(s)?fav.filter(x=>x!==s):[...fav,s];save('wh-fav',fav);go()}
  else if(g)pick(g.dataset.go,true);else if(e.target.closest('[data-x]'))pick(null)});

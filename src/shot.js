@@ -3,8 +3,7 @@ const go=async(w,h,n,f,o={})=>{const c=await b.newContext({viewport:{width:w,hei
 
 const pre=async p=>{for(const s of['el-convention','rubel','opelriseu-weddingconvention'])await p.evaluate(s=>{const f=JSON.parse(localStorage.getItem('wh-fav')||'[]');f.push(s);localStorage.setItem('wh-fav',JSON.stringify(f));localStorage.setItem('wh-memo','{"rubel":"250명 견적 <b>받음"}')},s);await p.reload();await p.waitForTimeout(300)};
 await Promise.all([
-go(1280,800,'a'),
-go(1280,1300,'b',async p=>{await pre(p);await p.click('#tFav');await p.click('[data-go=el-convention]')}),
-go(390,844,'c',async p=>{await pre(p);await p.click('#favTop')}),
-go(390,2300,'d',async p=>{await p.click('#fold summary');await p.click('#nohub');await p.click('[data-h="14"]');await p.selectOption('#base','사당')})]);
+go(1280,800,'a',async p=>console.log('A',await p.$$eval('li strong',e=>e.slice(0,5).map(x=>x.textContent)))),
+go(1280,800,'b',async p=>{await p.selectOption('#sort','recP');console.log('P',await p.$$eval('li strong',e=>e.slice(0,5).map(x=>x.textContent)));await p.click('#nohub');await p.click('[data-h="14"]');await p.selectOption('#base','강남');await p.selectOption('#sort','recD');console.log('D',await p.$$eval('li strong',e=>e.slice(0,5).map(x=>x.textContent)))}),
+go(390,844,'c',async p=>{await p.evaluate(()=>{localStorage.removeItem('wh-filter4');localStorage.setItem('wh-filter3','{"guest":200,"etc":["gpt"],"sort":"tot","hub":[14]}')});await p.reload();await p.evaluate(()=>scrollTo(0,520))})]);
 await b.close()})()
