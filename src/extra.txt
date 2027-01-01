@@ -3,7 +3,7 @@ grand-conventioncenter|https://www.grandconvention.co.kr/|02-3667-9000|600|2|90|
 apelgamo-banpo|https://www.apelgamo.com/home/index|02-3431-0230||2|90||
 apelgamo-seonreung|https://www.apelgamo.com/home/index||||||
 apelgamo-jamsil|https://www.apelgamo.com/home/index||||||
-apelgamo-gongdeok|https://www.apelgamo.com/home/index||||||
+apelgamo-gongdeok|https://www.apelgamo.com/home/index|02-2197-0230|500|2|||
 apelgamo-gwanghwamun|https://www.apelgamo.com/home/index||||||
 el-convention|https://lconvention.co.kr/|02-6344-3300|800|6|180|30|
 deoeseubi-weddingconvention|http://www.thesbconvention.com|02-6954-0001|800|3|90||
@@ -44,3 +44,12 @@ dinoche-convention|http://dinozze.co.kr|02-2200-1166|1200|2|||10
 deo-biktoria-wedding-party|https://www.thevictoria.co.kr/|02-985-2003|400||||
 wedding-signature|http://signatureconvention.com/|02-335-5400|||||
 terrarium-seoul|https://www.terrariumseoul.com/|02-6316-7700|700|||23|8
+ramadaseoulsindorim-hotel|http://www.ramadasindorim.com|02-2162-2000||3|||
+kensington-hotel-yeouido|https://kensington.co.kr/hyd|02-6670-7100||3|||
+hotel-park-habio-wedding|http://hotelparkhabio.co.kr/|02-6346-2000|2000||||
+meipildeu-hotel|http://www.mayfield.co.kr|02-2660-9040||||35|
+deohwaiteubeil|http://thewhiteveil.co.kr/|02-3474-5000|||||
+plenty-convention|https://www.theplenty.co.kr/|02-3477-8884|200|4||24|6.5
+la-luce|https://www.lalucewedding.co.kr/|02-766-8200|||||
+sangrok-art-hall|http://srwedding.co.kr|02-564-5757|950|1.5|||
+at-foret-weddinghall|http://www.atforet.co.kr|02-6300-2300|1000|2||25|7

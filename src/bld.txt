@@ -29,3 +29,6 @@ dmc-tower-wedding|O|중소기업DMC타워
 seouldaegyosuhoegwan|O|서울대학교 안
 apelgamo-gwanghwamun|O|더케이트윈 지하 2층
 plenty-convention|O|옴니버스파크
+sangrok-art-hall|O|공무원연금공단 건물 5층
+at-foret-weddinghall|O|aT센터
+apelgamo-gongdeok|O|효성해링턴스퀘어 B동 6~7층

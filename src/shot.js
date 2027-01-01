@@ -3,6 +3,6 @@ const go=async(w,h,n,f,o={})=>{const c=await b.newContext({viewport:{width:w,hei
 
 const pre=async p=>{for(const s of['el-convention','rubel','opelriseu-weddingconvention'])await p.evaluate(s=>{const f=JSON.parse(localStorage.getItem('wh-fav')||'[]');f.push(s);localStorage.setItem('wh-fav',JSON.stringify(f));localStorage.setItem('wh-memo','{"rubel":"250명 견적 <b>받음"}')},s);await p.reload();await p.waitForTimeout(300)};
 await Promise.all([
-go(1280,900,'a',async p=>{const f=async v=>{await p.selectOption('#mall',v);return p.textContent('#cnt')};console.log(await f('0'),await f('1'),await f('2'));await f('1');await p.click('#bld [data-v=W]');console.log('W',await p.$$eval('li strong',e=>e.map(x=>x.textContent)));await p.click('[data-go="deobenyujiseoul"]');await p.locator('#mall').scrollIntoViewIfNeeded()}),
-go(390,844,'c',async p=>{await p.evaluate(()=>{localStorage.setItem('wh-filter4','{"guest":200,"nomart":false,"hub":[2]}')});await p.reload();console.log('mig',await p.inputValue('#mall'))})]);
+go(1280,900,'a',async p=>{const c=()=>p.textContent('#cnt');console.log(await c());await p.locator('#park').fill('800');console.log('800+미확인',await c());await p.uncheck('#pk0');console.log('800',await c(),await p.$$eval('li',e=>e.map(x=>x.innerText.match(/주차 [^\n]*/)[0]).join()));await p.selectOption('#sort','park');await p.reload();await p.locator('#park').scrollIntoViewIfNeeded()}),
+go(390,844,'c',async p=>{await p.click('#fold summary');await p.locator('#pk0').scrollIntoViewIfNeeded()})]);
 await b.close()})()

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>서울 웨딩홀 지도</title>
-<meta name="claude:search" content="서울 웨딩홀을 지도에서 찾는 페이지. 하객 수(보증인원), 1인 식대, 성수기·비수기, 밝은 홀·어두운 홀, 호텔·하우스·야외, 단독홀로 거르면 지도 가격표와 목록이 함께 바뀐다. 예상 총액 비교, 지역 필터, 조건에 따라 바뀌는 추천 5곳, 관심 목록, 홈페이지 링크, 메모 기능이 있다. 호갱노노 같은 부동산 지도 앱 방식의 예식장 검색, wedding venue finder map.">
+<meta name="claude:search" content="서울 웨딩홀을 지도에서 찾는 페이지. 하객 수(보증인원), 1인 식대, 성수기·비수기, 밝은 홀·어두운 홀, 호텔·하우스·야외, 단독홀로 거르면 지도 가격표와 목록이 함께 바뀐다. 주차 대수, 예상 총액 비교, 지역 필터, 조건에 따라 바뀌는 추천 5곳, 관심 목록, 홈페이지 링크, 메모 기능이 있다. 호갱노노 같은 부동산 지도 앱 방식의 예식장 검색, wedding venue finder map.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
@@ -102,6 +102,9 @@ table{font-size:14px}}
   <div class="f"><div><b>총예산 상한</b><output id="bOut"></output></div>
    <div class="rng" id="bR"><input type="range" id="bud" min="1000" max="6000" step="100" aria-label="총예산 상한"></div>
    <p class="note">식대와 대관료를 더한 최저 금액 기준이에요.</p></div>
+  <div class="f"><div><b>주차 대수</b><output id="kOut"></output></div>
+   <div class="rng" id="kR"><input type="range" id="park" min="0" max="2000" step="100" aria-label="최소 주차 대수"></div>
+   <label class="ck"><input type="checkbox" id="pk0">주차 대수 미확인 홀도 보기</label></div>
   <div class="f"><div><b>지역</b><output id="hOut"></output></div><div class="chips"><button id="nohub">지역 선택 모두 해제</button></div><div id="hubs"></div><p class="note">숫자는 지금 다른 조건에 맞는 홀 수예요. 여러 곳을 함께 고를 수 있어요.</p></div>
   <div class="f"><div><b>기준역</b></div><select id="base" aria-label="기준역"></select><p class="note">자주 오는 쪽 역을 고르면 홀까지의 직선거리를 보여 줘요.</p></div>
   <div class="f"><div><b>예식 시즌</b></div><div class="seg" id="season"><button data-v="peak">성수기<small>3~6월, 9~12월</small></button><button data-v="off">비수기<small>1, 2, 7, 8월</small></button></div>
@@ -116,9 +119,9 @@ table{font-size:14px}}
  </details></div>
 </div><div class="right">
  <div class="tabs" role="tablist"><button role="tab" id="tAll">검색 결과 <span id="nAll"></span></button><button role="tab" id="tFav">관심 목록 <span id="nFav"></span></button></div>
- <div class="bar"><b id="cnt" aria-live="polite"></b><button class="btn" id="cmpBtn" hidden>비교표</button><select id="sort" aria-label="정렬"><option value="rec">추천순 (균형)</option><option value="recP">추천순 (가격 우선)</option><option value="recD">추천순 (거리 우선)</option><option value="tot">예상 총액 낮은순</option><option value="meal">식대 낮은순</option><option value="km">기준역 가까운순</option><option value="g">보증인원 적은순</option><option value="n">이름순</option></select></div>
+ <div class="bar"><b id="cnt" aria-live="polite"></b><button class="btn" id="cmpBtn" hidden>비교표</button><select id="sort" aria-label="정렬"><option value="rec">추천순 (균형)</option><option value="recP">추천순 (가격 우선)</option><option value="recD">추천순 (거리 우선)</option><option value="tot">예상 총액 낮은순</option><option value="meal">식대 낮은순</option><option value="km">기준역 가까운순</option><option value="park">주차 많은순</option><option value="g">보증인원 적은순</option><option value="n">이름순</option></select></div>
  <ul id="list"></ul>
- <div class="src">식대, 대관료, 보증인원은 <a href="https://www.weddingnote.co.kr/halls/seoul">웨딩노트</a>가 정리한 한국소비자원 참가격 공개 가격이고 2027년 1월 1일에 확인했어요. 시즌 차이는 <a href="http://www.babytimes.co.kr/news/articleView.html?idxno=73758">소비자원 2026년 8월 발표</a>의 전국 중간값 기준이에요. 꽃장식, 음주류, 스드메는 빠져 있고 추천은 지금 고른 조건에 맞고 가격이 공개된 홀끼리 예상 총액, 기준역 거리, 가까운 역 거리, 보증인원 여유, 단독홀 여부를 점수로 비교한 결과예요. 실제 견적은 날짜와 시간대에 따라 달라요. 지역은 중심역에서 가까운 홀을 묶은 것이라 한 홀이 두 지역에 들어갈 수 있어요. 건물 종류는 예식장 안내 페이지와 후기로 확인했고, 확인하지 못한 곳은 상세 화면에 "확인 필요"로 표시했어요. 지도는 구 경계, 한강, 지하철 노선만 그린 약도예요.</div>
+ <div class="src">식대, 대관료, 보증인원은 <a href="https://www.weddingnote.co.kr/halls/seoul">웨딩노트</a>가 정리한 한국소비자원 참가격 공개 가격이고 2027년 1월 1일에 확인했어요. 시즌 차이는 <a href="http://www.babytimes.co.kr/news/articleView.html?idxno=73758">소비자원 2026년 8월 발표</a>의 전국 중간값 기준이에요. 꽃장식, 음주류, 스드메는 빠져 있고 추천은 지금 고른 조건에 맞고 가격이 공개된 홀끼리 예상 총액, 기준역 거리, 가까운 역 거리, 보증인원 여유, 단독홀 여부를 점수로 비교한 결과예요. 실제 견적은 날짜와 시간대에 따라 달라요. 지역은 중심역에서 가까운 홀을 묶은 것이라 한 홀이 두 지역에 들어갈 수 있어요. 건물 종류는 예식장 안내 페이지와 후기로 확인했고, 확인하지 못한 곳은 상세 화면에 "확인 필요"로 표시했어요. 주차 대수는 건물 전체 기준이라 다른 시설과 함께 쓰는 곳이 많아요. 지도는 구 경계, 한강, 지하철 노선만 그린 약도예요.</div>
 </div></div>
 <div class="mapw"><div id="map"></div><div class="key"><span><i></i>밝은 홀</span><span><i class="k"></i>어두운 홀</span><span><i class="u"></i>미확인</span></div><section class="d" id="d" hidden aria-label="웨딩홀 상세"></section></div>
 </div>
@@ -137,7 +140,7 @@ const STN=/*S*/;
 const HUBS=/*Z*/;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const TY={T:'호텔',C:'일반·컨벤션',H:'하우스',G:'야외·가든'},BD={W:'웨딩 전용 건물',H:'호텔',O:'오피스·기관 건물',J:'상가 섞인 복합건물',M:'쇼핑몰·마트 건물'},OFF={meal:55/60,rent:250/350};
-const DEF={q:'',guest:250,anyG:false,m0:4,m1:10,np:true,mall:1,bld:[],season:'peak',hub:[0,1,2,3,4,5,6,7,19],bud:6000,base:'대림',mood:[],type:[],etc:[],sort:'rec',rw:'rec'},ALL={...DEF,anyG:true,m1:30,mall:0,hub:[]};
+const DEF={q:'',guest:250,anyG:false,m0:4,m1:10,np:true,mall:1,bld:[],season:'peak',hub:[0,1,2,3,4,5,6,7,19],bud:6000,park:0,pk0:true,base:'대림',mood:[],type:[],etc:[],sort:'rec',rw:'rec'},ALL={...DEF,anyG:true,m1:30,mall:0,hub:[]};
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const old=load('wh-filter3',null);if(old){old.etc=(old.etc??[]).filter(x=>x!=='gpt');old.sort='rec'}
 let F={...DEF,...load('wh-filter4',old??{})};if(F.nomart===false)F.mall=0;delete F.nomart;let fav=load('wh-fav',[]),memo=load('wh-memo',{}),sel=null,shown=[],view='all';
@@ -152,7 +155,7 @@ const match=(h,noHub)=>{const p=price(h),q=F.q.trim().toLowerCase();
  if(!F.anyG&&(h.g>F.guest||h.c<F.guest))return false;
  if(!p){if(!F.np)return false}else if(p.mh<F.m0*1e4||(F.m1<30&&p.ml>F.m1*1e4))return false;
  if((F.mall>0&&h.b==='M')||(F.mall>1&&h.b==='J'))return false;if(F.bld.length&&!F.bld.includes(h.b))return false;if(!noHub&&F.hub.length&&!h.a.some(a=>F.hub.includes(a)))return false;
- if(F.bud<6000&&p&&p.lo>F.bud)return false;if(F.etc.includes('walk')&&h.w>500)return false;
+ if(F.park&&(h.p?h.p<F.park:!F.pk0))return false;if(F.bud<6000&&p&&p.lo>F.bud)return false;if(F.etc.includes('walk')&&h.w>500)return false;
  const fd=F.etc.filter(x=>x==='buf'||x==='crs');if(fd.length&&!fd.some(x=>h.f.includes(x==='buf'?'뷔페':'코스')))return false;
  return(!F.mood.length||F.mood.includes(h.m))&&(!F.type.length||F.type.includes(h.t))&&(!F.etc.includes('solo')||h.k===1)};
 
@@ -192,20 +195,20 @@ function draw(){
  if(z>=13.5)for(const[n,y,x]of STN)if(view.contains([y,x]))put([y,x],'stn',esc(n),n,null,-1e4);
 }
 function list(){
- const rk=h=>-(score.get(h.s)??-1);const key={rec:rk,recP:rk,recD:rk,tot:h=>price(h)?.lo??1e9,meal:h=>price(h)?.ml??1e9,g:h=>h.g,km:h=>km(h)}[F.sort];
+ const rk=h=>-(score.get(h.s)??-1);const key={rec:rk,recP:rk,recD:rk,tot:h=>price(h)?.lo??1e9,meal:h=>price(h)?.ml??1e9,g:h=>h.g,park:h=>-(h.p??0),km:h=>km(h)}[F.sort];
  const hit=H.filter(h=>match(h));rate(hit);const res=F.etc.includes('rec')?hit.filter(h=>rec.has(h.s)):hit;shown=(view==='fav'?H.filter(h=>fav.includes(h.s)):res).sort((a,b)=>(key?key(a)-key(b):0)||a.n.localeCompare(b.n,'ko'));
  $('cnt').textContent=view==='fav'?`관심 ${shown.length}곳`:`웨딩홀 ${shown.length}곳`;
  $('nAll').textContent=res.length;$('nFav').textContent=fav.length;$('cmpBtn').hidden=view!=='fav'||!fav.length;
  $('tAll').setAttribute('aria-selected',view==='all');$('tFav').setAttribute('aria-selected',view==='fav');
  const pool=H.filter(h=>match(h,true));
  $('hubs').innerHTML=HUBS.map(([g,hs])=>{const all=hs.every(x=>F.hub.includes(x[3]));return`<div class="hg"><button data-hg="${g}" aria-pressed="${all}">${g} 전체</button>${hs.map(x=>`<button data-h="${x[3]}" aria-pressed="${F.hub.includes(x[3])}">${x[0]} <small>${pool.filter(h=>h.a.includes(x[3])).length}</small></button>`).join('')}</div>`}).join('');
- $('list').innerHTML=shown.map(h=>{const p=price(h);return`<li class="${h.s===sel?'on':''}" data-li="${h.s}"><button class="go" data-go="${h.s}"><strong>${esc(h.n)}${rec.has(h.s)?` <i>추천 ${rec.get(h.s).n}위</i>`:''}</strong><span>${h.gu} ${h.st}, ${h.b&&h.b!=='H'?BD[h.b]:TY[h.t]}${h.m?', '+(h.m==='밝음'?'밝은 홀':'어두운 홀'):''}</span>${p?`<span class="p">식대 <em>${rg(p.ml,p.mh,won)}원</em>, 보증 ${h.g}명부터</span><span>${p.g}명 예상 총액 ${rg(p.lo,p.hi,man)}원</span>`:`<span class="p">가격 미공개, 보증 ${h.g}명부터</span>`}<span>${h.ws} ${h.w}m, ${F.base}역 ${km(h).toFixed(1)}km</span>${rec.get(h.s)?.why.length?`<span class="why">추천 이유: ${rec.get(h.s).why.join(', ')}</span>`:''}${view==='fav'&&memo[h.s]?`<span class="mm">${esc(memo[h.s])}</span>`:''}</button>${heart(h)}${view==='fav'?`<div class="fl">${site(h)}<a href="https://map.kakao.com/link/map/${encodeURIComponent(h.n)},${h.y},${h.x}" target="_blank" rel="noopener">카카오맵</a></div>`:''}</li>`}).join('')||(view==='fav'?'<li class="empty">아직 관심 홀이 없어요. 목록에서 하트를 누르면 여기에 모여요.</li>':'')||'<li class="empty">조건에 맞는 홀이 없어요. 하객 수나 식대 범위를 넓혀 보세요.</li>';
+ $('list').innerHTML=shown.map(h=>{const p=price(h);return`<li class="${h.s===sel?'on':''}" data-li="${h.s}"><button class="go" data-go="${h.s}"><strong>${esc(h.n)}${rec.has(h.s)?` <i>추천 ${rec.get(h.s).n}위</i>`:''}</strong><span>${h.gu} ${h.st}, ${h.b&&h.b!=='H'?BD[h.b]:TY[h.t]}${h.m?', '+(h.m==='밝음'?'밝은 홀':'어두운 홀'):''}</span>${p?`<span class="p">식대 <em>${rg(p.ml,p.mh,won)}원</em>, 보증 ${h.g}명부터</span><span>${p.g}명 예상 총액 ${rg(p.lo,p.hi,man)}원</span>`:`<span class="p">가격 미공개, 보증 ${h.g}명부터</span>`}<span>${h.ws} ${h.w}m, ${F.base}역 ${km(h).toFixed(1)}km, 주차 ${h.p?h.p.toLocaleString()+'대':'미확인'}</span>${rec.get(h.s)?.why.length?`<span class="why">추천 이유: ${rec.get(h.s).why.join(', ')}</span>`:''}${view==='fav'&&memo[h.s]?`<span class="mm">${esc(memo[h.s])}</span>`:''}</button>${heart(h)}${view==='fav'?`<div class="fl">${site(h)}<a href="https://map.kakao.com/link/map/${encodeURIComponent(h.n)},${h.y},${h.x}" target="_blank" rel="noopener">카카오맵</a></div>`:''}</li>`}).join('')||(view==='fav'?'<li class="empty">아직 관심 홀이 없어요. 목록에서 하트를 누르면 여기에 모여요.</li>':'')||'<li class="empty">조건에 맞는 홀이 없어요. 하객 수나 식대 범위를 넓혀 보세요.</li>';
 }
 function detail(){
  const h=H.find(h=>h.s===sel),d=$('d');d.hidden=!h;if(!h)return;
  const p=price(h),a=price(h,'peak'),b=price(h,'off');
  d.innerHTML=`<header><h2>${esc(h.n)}</h2>${heart(h)}<button class="x" data-x aria-label="닫기">×</button></header>
- <dl><dt>위치</dt><dd>${h.gu} ${esc(h.ad)} (${h.st})</dd><dt>건물</dt><dd>${h.b?(h.bn&&h.bn!==BD[h.b]?esc(h.bn)+', ':'')+BD[h.b]:'확인 필요'}</dd><dt>식대</dt><dd>${p?rg(p.ml,p.mh,won)+'원':'미공개, 홀에 문의'}</dd><dt>대관료</dt><dd>${p?(p.rh?rg(p.rl,p.rh,man)+'원':'0원 (식대에 포함)'):'미공개'}</dd><dt>인원</dt><dd>최소 보증 ${h.g}명, ${cap(h)}</dd><dt>거리</dt><dd>${h.ws} ${h.w}m, ${F.base}역 ${km(h).toFixed(1)}km (직선)</dd>${h.p||h.pf?`<dt>주차</dt><dd>${[h.p&&h.p+'대',h.pf&&'하객 '+h.pf+'시간 무료'].filter(Boolean).join(', ')}</dd>`:''}${h.i?`<dt>예식 간격</dt><dd>${h.i}분</dd>`:''}${h.v||h.e?`<dt>홀 크기</dt><dd>${[h.v&&'버진로드 '+h.v+'m',h.e&&'천고 '+h.e+'m'].filter(Boolean).join(', ')}</dd>`:''}${h.t2?`<dt>전화</dt><dd>${h.t2}</dd>`:''}<dt>홀</dt><dd>${TY[h.t]}, ${h.k===1?'단독홀(홀 1개)':'홀 '+h.k+'개'}${h.m?', '+(h.m==='밝음'?'밝은 분위기':'어두운 분위기'):''}${h.f?', '+h.f:''}</dd></dl>
+ <dl><dt>위치</dt><dd>${h.gu} ${esc(h.ad)} (${h.st})</dd><dt>건물</dt><dd>${h.b?(h.bn&&h.bn!==BD[h.b]?esc(h.bn)+', ':'')+BD[h.b]:'확인 필요'}</dd><dt>식대</dt><dd>${p?rg(p.ml,p.mh,won)+'원':'미공개, 홀에 문의'}</dd><dt>대관료</dt><dd>${p?(p.rh?rg(p.rl,p.rh,man)+'원':'0원 (식대에 포함)'):'미공개'}</dd><dt>인원</dt><dd>최소 보증 ${h.g}명, ${cap(h)}</dd><dt>거리</dt><dd>${h.ws} ${h.w}m, ${F.base}역 ${km(h).toFixed(1)}km (직선)</dd>${h.p||h.pf?`<dt>주차</dt><dd>${[h.p&&h.p.toLocaleString()+'대',h.pf&&'하객 '+h.pf+'시간 무료'].filter(Boolean).join(', ')}</dd>`:''}${h.i?`<dt>예식 간격</dt><dd>${h.i}분</dd>`:''}${h.v||h.e?`<dt>홀 크기</dt><dd>${[h.v&&'버진로드 '+h.v+'m',h.e&&'천고 '+h.e+'m'].filter(Boolean).join(', ')}</dd>`:''}${h.t2?`<dt>전화</dt><dd>${h.t2}</dd>`:''}<dt>홀</dt><dd>${TY[h.t]}, ${h.k===1?'단독홀(홀 1개)':'홀 '+h.k+'개'}${h.m?', '+(h.m==='밝음'?'밝은 분위기':'어두운 분위기'):''}${h.f?', '+h.f:''}</dd></dl>
  ${p?`<b>${p.g}명 기준 예상 총액</b><div class="cmp">${[['성수기',a,'peak'],['비수기',b,'off']].map(([n,v,s])=>`<div class="${F.season===s?'on':''}"><span>${n}</span><u style="width:${Math.max(58,v.hi/a.hi*100)}%">${rg(v.lo,v.hi,man)}원</u></div>`).join('')}</div><p class="note">식대와 대관료만 더한 값이에요.${h.t==='T'?' 호텔은 꽃장식 비용이 따로 크게 붙을 수 있어요.':''} 비수기는 추정치예요.</p>`:''}
  <div class="links">${site(h)}<a href="https://map.kakao.com/link/map/${encodeURIComponent(h.n)},${h.y},${h.x}" target="_blank" rel="noopener">카카오맵</a><a href="https://search.naver.com/search.naver?query=${encodeURIComponent(h.n+' 웨딩홀 후기')}" target="_blank" rel="noopener">네이버 후기</a><a href="https://www.weddingnote.co.kr/halls/seoul/${h.s}" target="_blank" rel="noopener">가격 출처</a></div>
  <label for="memo"><b>내 메모</b></label><textarea id="memo" rows="2" placeholder="받은 견적, 방문 느낌을 적어 두세요"></textarea>${h.d?`<p class="note">참가격 공개일 ${h.d}</p>`:''}`;
@@ -215,8 +218,8 @@ function pick(s,move){sel=s;const h=H.find(h=>h.s===s);detail();document.querySe
  if(move&&h)map.setView([h.y,h.x],Math.max(14,map.getZoom()));else draw();
  if(!move&&s&&matchMedia('(min-width:680px)').matches)document.querySelector(`[data-li="${s}"]`)?.scrollIntoView({block:'nearest'})}
 function ui(){
- for(const k of['q','guest','m0','m1','bud','base','sort'])if($(k).value!=F[k])$(k).value=F[k];
- $('anyG').checked=F.anyG;$('np').checked=F.np;$('mall').value=F.mall;{const m=H.filter(h=>h.b==='M').length,j=H.filter(h=>h.b==='J').length;$('xOut').textContent=F.mall?`${F.mall>1?m+j:m}곳 제외`:''}
+ for(const k of['q','guest','m0','m1','bud','park','base','sort'])if($(k).value!=F[k])$(k).value=F[k];
+ $('anyG').checked=F.anyG;$('np').checked=F.np;$('pk0').checked=F.pk0;$('kOut').textContent=F.park?F.park.toLocaleString()+'대 이상':'상관없음';$('kR').style.setProperty('--a',F.park/20+'%');$('mall').value=F.mall;{const m=H.filter(h=>h.b==='M').length,j=H.filter(h=>h.b==='J').length;$('xOut').textContent=F.mall?`${F.mall>1?m+j:m}곳 제외`:''}
  $('gOut').textContent=F.guest+'명';$('mOut').textContent=F.m0===4&&F.m1===30?'전체':F.m1===30?F.m0+'만원 이상':F.m0===4?F.m1+'만원 이하':F.m0+'~'+F.m1+'만원';
  $('bOut').textContent=F.bud===6000?'제한 없음':F.bud.toLocaleString()+'만원';$('bR').style.setProperty('--b',(F.bud-1000)/50+'%');$('hOut').textContent=F.hub.length?F.hub.length+'곳 선택':'전체';
  $('gR').style.setProperty('--b',(F.guest-50)/5.5+'%');$('mR').style.setProperty('--a',(F.m0-4)/.26+'%');$('mR').style.setProperty('--b',(F.m1-4)/.26+'%');
@@ -234,7 +237,7 @@ $('hubs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ids=
 $('guest').oninput=e=>{F.guest=+e.target.value;F.anyG=false;go()};
 $('m0').oninput=e=>{F.m0=Math.min(+e.target.value,F.m1-1);e.target.value=F.m0;go()};
 $('m1').oninput=e=>{F.m1=Math.max(+e.target.value,F.m0+1);e.target.value=F.m1;go()};
-$('anyG').onchange=e=>{F.anyG=e.target.checked;go()};$('mall').onchange=e=>{F.mall=+e.target.value;go()};$('np').onchange=e=>{F.np=e.target.checked;go()};
+$('anyG').onchange=e=>{F.anyG=e.target.checked;go()};$('mall').onchange=e=>{F.mall=+e.target.value;go()};$('park').oninput=e=>{F.park=+e.target.value;go()};$('pk0').onchange=e=>{F.pk0=e.target.checked;go()};$('np').onchange=e=>{F.np=e.target.checked;go()};
 $('season').onclick=e=>{const b=e.target.closest('[data-v]');if(b){F.season=b.dataset.v;go()}};
 for(const g of['mood','type','bld','etc'])$(g).onclick=e=>{const v=e.target.closest('[data-v]')?.dataset.v;if(v){F[g]=F[g].includes(v)?F[g].filter(x=>x!==v):[...F[g],v];go()}};
 const fit=()=>{const w=view==='all'&&F.hub.length>6?shown.filter(h=>h.a.some(a=>a<7)):[],a=w.length?w:shown;map.fitBounds(a.length?L.latLngBounds(a.map(h=>[h.y,h.x])).pad(.06):SEOUL,{maxZoom:14,animate:false})};
